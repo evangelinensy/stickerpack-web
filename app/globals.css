@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f5f0e6;
+  --ink: #111111;
+  --paper: #ffffff;
+  --accent: #6be36b;    /* zine grass-green */
+  --accent-ink: #0d3d0d; /* readable ink for text on accent */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  /* All three roles use Call Four; the display face is the larger optical size */
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-sans);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* "Mono" is really just Call Four S at small sizes with uppercase + tracking.
+   The visual identity comes from the letter-spacing and casing, not from a
+   monospaced glyph set. */
+.font-mono {
+  font-family: var(--font-sans), ui-sans-serif, sans-serif;
+}
+
+/* Chunky sticker drop shadow used across the app */
+.sticker-shadow {
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.12))
+    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.18));
+}
+
+/* Sticker card: retro/pixel-y edge */
+.pixel-border {
+  box-shadow:
+    0 0 0 2px var(--ink),
+    4px 4px 0 0 var(--ink);
+}
+
+/* Subtle paper grain — barely visible, ties the marketing feel together */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Chunkier grain for the bottom drawer — noticeable manila-folder texture */
+.folder-grain {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1.2px),
+    radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1.2px);
+  background-size: 4px 4px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+}
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.drift {
+  animation: drift 40s linear infinite;
+}
+
+@keyframes jitter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1px, 1px); }
+  50% { transform: translate(1px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+.jitter {
+  animation: jitter 0.12s steps(4) infinite;
+}
